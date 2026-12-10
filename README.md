@@ -2,6 +2,8 @@
 
 Una VNet, dos subredes y una VM Windows Server 2022 accesible por RDP desde una única IPv4. El laboratorio reproduce el escenario de Germany West Central y permite cambiar región, tamaño o zona para comprobar cómo se ajustan la red y el cómputo.
 
+**Qué verificar en Azure:** desde la IPv4 autorizada, `Test-NetConnection` devuelve `TcpTestSucceeded: True` y puedes iniciar sesión por RDP. Desde otra IPv4, TCP 3389 debe quedar bloqueado. Tras eliminar los recursos, `az group exists --name rg-tf-win-network-lab` debe devolver `false`. Las [pruebas locales](#validación-sin-azure) simulan el proveedor y no sustituyen estas comprobaciones.
+
 ## Arquitectura
 
 ```mermaid
